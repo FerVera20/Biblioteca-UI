@@ -1,0 +1,229 @@
+/* styles.css - Biblioteca UI
+   Variables, BEM naming, grid/flex, media queries, pseudo-classes, animations
+*/
+
+/* =========================
+   Variables y base (tema)
+   ========================= */
+:root{
+  --bg: #fbfbfb;
+  --surface: #ffffff;
+  --muted: #6b7280;
+  --text: #111827;
+  --primary: #0b77ff;
+  --primary-600: #075fd8;
+  --secondary: #06b6d4;
+  --accent: #f59e0b;
+  --success: #16a34a;
+  --danger: #ef4444;
+  --radius: 10px;
+  --shadow-sm: 0 1px 2px rgba(16,24,40,0.05);
+  --shadow-md: 0 6px 18px rgba(16,24,40,0.08);
+  --container-max: 1100px;
+  --gap: 1rem;
+  --ease: cubic-bezier(.2,.9,.3,1);
+  --transition: 200ms var(--ease);
+  --fw-regular: 400;
+  --fw-medium: 600;
+}
+
+/* Reset y base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+  padding-bottom:3rem;
+}
+
+/* Contenedor */
+.container{
+  max-width:var(--container-max);
+  margin:1.4rem auto;
+  padding:0 1rem;
+}
+
+/* =========================
+   Layout: header / nav
+   ========================= */
+.site__header{background:linear-gradient(180deg,#fff 0%, #fbfbfb 100%); box-shadow:var(--shadow-sm); position:sticky; top:0; z-index:50}
+.nav{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  padding:.6rem 1rem;
+  max-width:var(--container-max);
+  margin:0 auto;
+}
+.nav__brand{font-weight:700; text-decoration:none; color:var(--text)}
+.nav__toggle{
+  display:none;
+  background:none;
+  border:0;
+  font-size:1.2rem;
+  cursor:pointer;
+}
+.nav__list{list-style:none; display:flex; gap:.5rem; margin:0; padding:0; margin-left:auto}
+.nav__link{display:block; padding:.45rem .7rem; text-decoration:none; color:var(--muted); border-radius:6px; transition:background var(--transition), color var(--transition)}
+.nav__link:hover{background:rgba(11,119,255,0.08); color:var(--primary-600)}
+
+/* Hero */
+.hero{background:var(--surface); padding:1.2rem; border-radius:12px; box-shadow:var(--shadow-md); margin-bottom:1rem}
+.hero__title{margin:.2rem 0}
+.hero__actions{display:flex; gap:.5rem; margin-top:.6rem}
+
+/* Demo section common */
+.demo{background:var(--surface); padding:1rem; border-radius:10px; box-shadow:var(--shadow-sm); margin-bottom:1rem}
+.demo__title{margin-top:0}
+.demo__row{display:flex; gap:.6rem; flex-wrap:wrap}
+.inline-group{display:flex; gap:.5rem; align-items:center}
+
+/* =========================
+   Buttons (BEM: btn btn--modifier)
+   ========================= */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  padding:.55rem .9rem;
+  border-radius:8px;
+  border:1px solid transparent;
+  background:var(--surface);
+  cursor:pointer;
+  transition:transform var(--transition), box-shadow var(--transition), background var(--transition);
+  font-weight:var(--fw-medium);
+}
+.btn:active{transform:translateY(1px)}
+.btn--sm{padding:.3rem .55rem; font-size:.9rem}
+.btn--primary{
+  background:linear-gradient(180deg,var(--primary),var(--primary-600));
+  color:white;
+  box-shadow:0 6px 14px rgba(11,119,255,0.15);
+}
+.btn--primary:hover{filter:brightness(.98)}
+.btn--secondary{
+  background:linear-gradient(180deg,var(--secondary),#089fb0);
+  color:#042028;
+}
+.btn--ghost{
+  background:transparent;
+  border:1px solid rgba(16,24,40,0.06);
+  color:var(--text);
+}
+
+/* =========================
+   Card component
+   ========================= */
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:var(--gap)}
+.card{background:var(--surface); border-radius:12px; overflow:hidden; box-shadow:var(--shadow-sm); display:flex; flex-direction:column}
+.card__img{width:100%; height:180px; object-fit:cover; display:block}
+.card__body{padding:1rem}
+.card__title{margin:.2rem 0}
+.card__text{color:var(--muted); margin:.4rem 0}
+.card__actions{display:flex; gap:.5rem; margin-top:.6rem}
+
+/* =========================
+   Form styles
+   ========================= */
+.form{display:grid; gap:.6rem; max-width:520px}
+.form__label{display:flex; flex-direction:column; gap:.3rem; font-size:.95rem}
+.form__input, .form__select{
+  padding:.55rem .7rem;
+  border-radius:8px;
+  border:1px solid rgba(16,24,40,0.08);
+  background:transparent;
+  transition:border-color var(--transition), box-shadow var(--transition);
+}
+.form__input:focus, .form__select:focus{outline:none; border-color:var(--primary); box-shadow:0 6px 18px rgba(11,119,255,0.08)}
+.form__checkbox{display:flex; align-items:center; gap:.5rem; color:var(--muted)}
+.form__actions{display:flex; gap:.5rem}
+
+/* =========================
+   Badge & Tooltip
+   ========================= */
+.badge{
+  display:inline-block; padding:.25rem .5rem; border-radius:999px; background:var(--accent); color:white; font-weight:600;
+}
+[data-tooltip]{
+  position:relative;
+  cursor:help;
+}
+[data-tooltip]:hover::after{
+  content:attr(data-tooltip);
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%) translateY(-8px);
+  bottom:100%;
+  white-space:nowrap;
+  background:rgba(16,24,40,0.95);
+  color:white;
+  padding:.45rem .6rem;
+  border-radius:6px;
+  font-size:.85rem;
+  box-shadow:var(--shadow-md);
+}
+
+/* =========================
+   Accordion
+   ========================= */
+.accordion{border-radius:8px; overflow:hidden; border:1px solid rgba(16,24,40,0.04)}
+.accordion__control{
+  width:100%;
+  padding:.7rem 1rem;
+  text-align:left; border:0; background:transparent; cursor:pointer;
+  font-weight:600; border-bottom:1px solid rgba(16,24,40,0.04);
+}
+.accordion__panel{padding: .6rem 1rem; display:none; background:linear-gradient(180deg, rgba(11,119,255,0.02), transparent)}
+.accordion__control[aria-expanded="true"] + .accordion__panel{display:block}
+
+/* =========================
+   Tabs
+   ========================= */
+.tabs{margin-top:1rem}
+.tabs__nav{display:flex; gap:.4rem; margin-bottom:.6rem}
+.tabs__tab{padding:.45rem .7rem; border-radius:8px; border:1px solid rgba(16,24,40,0.06); background:transparent; cursor:pointer}
+.tabs__tab[aria-selected="true"]{background:var(--primary); color:white; border-color:transparent}
+
+/* =========================
+   Modal
+   ========================= */
+.modal{position:fixed; inset:0; display:flex; align-items:center; justify-content:center; z-index:120; pointer-events:none}
+.modal[aria-hidden="true"]{opacity:0; visibility:hidden}
+.modal__backdrop{position:absolute; inset:0; background:rgba(2,6,23,0.5)}
+.modal__dialog{position:relative; background:var(--surface); border-radius:12px; width:min(760px,92%); padding:0; box-shadow:0 20px 50px rgba(2,6,23,0.3); transform:translateY(12px); transition:all var(--transition); pointer-events:auto}
+.modal__header{display:flex; justify-content:space-between; align-items:center; padding:1rem; border-bottom:1px solid rgba(16,24,40,0.04)}
+.modal__content{padding:1rem}
+.modal__footer{display:flex; gap:.5rem; padding:1rem; border-top:1px solid rgba(16,24,40,0.04)}
+.modal__close{background:none; border:0; font-size:1.1rem; cursor:pointer}
+
+/* =========================
+   Toast
+   ========================= */
+.toast{position:fixed; right:1rem; bottom:1rem; background:linear-gradient(180deg,#ffffff,#f7f7ff); padding:.6rem .8rem; border-radius:10px; box-shadow:var(--shadow-md); display:flex; gap:.6rem; align-items:center; z-index:140}
+.toast__body{font-weight:600}
+.toast__close{background:none; border:0; cursor:pointer}
+
+/* =========================
+   Footer
+   ========================= */
+.site__footer{max-width:var(--container-max); margin:1rem auto; padding:0 1rem; color:var(--muted)}
+
+/* =========================
+   Responsive: mobile first
+   ========================= */
+@media (max-width:800px){
+  .nav__list{display:none; position:absolute; right:1rem; top:56px; background:var(--surface); padding:.6rem; border-radius:8px; box-shadow:var(--shadow-md)}
+  .nav__toggle{display:inline-flex}
+  .nav__list.show{display:flex; flex-direction:column}
+}
+
+/* =========================
+   Utilities
+   ========================= */
+.hidden{display:none !important}
+.center{display:flex; justify-content:center; align-items:center}

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Biblioteca UI - Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Demo header / navbar -->
+  <header class="site__header">
+    <nav class="nav nav--main">
+      <a class="nav__brand" href="#">MiUI</a>
+      <button class="nav__toggle" aria-label="Abrir menú" id="navToggle">☰</button>
+      <ul class="nav__list" id="navList">
+        <li class="nav__item"><a class="nav__link" href="#botones">Botones</a></li>
+        <li class="nav__item"><a class="nav__link" href="#cards">Tarjetas</a></li>
+        <li class="nav__item"><a class="nav__link" href="#form">Formulario</a></li>
+        <li class="nav__item"><a class="nav__link" href="#components">Más</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 class="hero__title">Biblioteca de Componentes UI</h1>
+      <p class="hero__lead">Demostración funcional de 8 componentes. Diseño responsivo, variables CSS y patrones BEM.</p>
+      <div class="hero__actions">
+        <button class="btn btn--primary" id="openModal">Abrir Modal</button>
+        <button class="btn btn--secondary" id="showToast">Mostrar Toast</button>
+      </div>
+    </section>
+
+    <!-- 1. Botones -->
+    <section id="botones" class="demo demo--buttons">
+      <h2 class="demo__title">Botones</h2>
+      <div class="demo__row">
+        <button class="btn btn--primary">Primario</button>
+        <button class="btn btn--secondary">Secundario</button>
+        <button class="btn btn--ghost">Ghost</button>
+        <button class="btn btn--primary" disabled>Disabled</button>
+      </div>
+    </section>
+
+    <!-- 2. Tarjetas -->
+    <section id="cards" class="demo demo--cards">
+      <h2 class="demo__title">Tarjetas</h2>
+      <div class="cards">
+        <article class="card">
+          <!-- Imagen reemplazada -->
+          <img class="card__img" 
+               src="https://uploads.onecompiler.io/443rzq4ra/4474j96tc/WhatsApp%20Image%202025-12-09%20at%205.41.23%20PM.jpeg" 
+               alt="imagen demo">
+          <div class="card__body">
+            <h3 class="card__title">Tarjeta de contenido</h3>
+            <p class="card__text">Ejemplo de tarjeta reutilizable con acciones.</p>
+            <div class="card__actions">
+              <button class="btn btn--primary btn--sm">Leer</button>
+              <button class="btn btn--ghost btn--sm">Compartir</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Formulario -->
+    <section id="form" class="demo demo--form">
+      <h2 class="demo__title">Campos de formulario</h2>
+      <form class="form" id="demoForm" novalidate>
+        <label class="form__label">Nombre
+          <input class="form__input" type="text" name="nombre" required placeholder="Tu nombre">
+        </label>
+        <label class="form__label">Categoría
+          <select class="form__select" name="categoria">
+            <option>General</option>
+            <option>Técnico</option>
+            <option>Otro</option>
+          </select>
+        </label>
+        <label class="form__checkbox">
+          <input type="checkbox" name="acepto" required> Acepto términos
+        </label>
+        <div class="form__actions">
+          <button class="btn btn--primary" type="submit">Enviar</button>
+          <button class="btn btn--secondary" type="reset">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 4. Navbar ya arriba -->
+
+    <!-- 5. Componentes avanzados -->
+    <section id="components" class="demo demo--components">
+      <h2 class="demo__title">Modal, Tooltip, Accordion, Tabs, Toast</h2>
+
+      <!-- Tooltip & Badge -->
+      <div class="inline-group">
+        <span class="badge">Nuevo</span>
+        <button class="btn btn--ghost" data-tooltip="Soy un tooltip">Hover tooltip</button>
+      </div>
+
+      <!-- Accordion -->
+      <div class="accordion" id="accordionDemo">
+        <button class="accordion__control">Sección 1</button>
+        <div class="accordion__panel">Contenido de la sección 1.</div>
+
+        <button class="accordion__control">Sección 2</button>
+        <div class="accordion__panel">Contenido de la sección 2.</div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs" id="tabsDemo">
+        <div class="tabs__nav">
+          <button class="tabs__tab" data-tab="t1">Pestaña 1</button>
+          <button class="tabs__tab" data-tab="t2">Pestaña 2</button>
+        </div>
+        <div class="tabs__content" id="t1">Contenido de la pestaña 1.</div>
+        <div class="tabs__content" id="t2" hidden>Contenido de la pestaña 2.</div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal" id="demoModal" aria-hidden="true">
+    <div class="modal__backdrop" data-dismiss="modal"></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true">
+      <header class="modal__header">
+        <h3>Modal de demostración</h3>
+        <button class="modal__close" data-dismiss="modal">✕</button>
+      </header>
+      <div class="modal__content">
+        <p>Este es un modal creado para la demo. Puedes introducir contenido o formularios aquí.</p>
+      </div>
+      <footer class="modal__footer">
+        <button class="btn btn--secondary" data-dismiss="modal">Cerrar</button>
+        <button class="btn btn--primary">Guardar</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <div class="toast__body">Notificación: acción realizada.</div>
+    <button class="toast__close" id="toastClose">✕</button>
+  </div>
+
+  <footer class="site__footer">
+    <small>Universidad Técnica de Manabí - Biblioteca UI - Entrega</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
